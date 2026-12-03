@@ -65,8 +65,8 @@ export function Contact() {
           email: formData.email.trim(),
           subject: formData.subject.trim() || `Portfolio message from ${formData.name.trim()}`,
           message: formData.message.trim(),
-          from_name: 'Portfolio Contact Form',
-          botcheck: false,
+          from_name: 'Abhinav Jadhav Portfolio',
+          replyto: formData.email.trim(),
         }),
       });
 

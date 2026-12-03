@@ -33,7 +33,7 @@ npm run lint      # Oxlint
 
 The app is a static SPA. Run `npm run build` and deploy the generated `dist/` directory to any static host (Vercel, Netlify, GitHub Pages, Cloudflare Pages).
 
-There are no client-side routes, so no SPA rewrite rules are required. The contact form posts to Formspree from the browser.
+There are no client-side routes, so no SPA rewrite rules are required. The contact form posts to Web3Forms from the browser.
 
 ## Performance notes
 

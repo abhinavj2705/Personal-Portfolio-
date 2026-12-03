@@ -20,7 +20,7 @@ No tests, formatter, CI workflows, or deploy config exist in this repo. `dist/` 
 - Shared UI primitives live in `src/components/ui/` (`SectionHeader`, `ArrowLink`, `Surface`, `Tag`, `Portrait`, `ProjectCard`). Layout lives in `src/layout/` (`Layout`, `GridBackground`, `Header`, `Footer`). Shell components `Logo` and `SocialIcons` remain in `src/components/`.
 - `src/theme/ThemeContext.tsx` owns theme state; `src/hooks/useLenisScroll.ts` owns smooth scrolling.
 - Portrait assets are `public/Abhi.avif`, `public/Abhi.webp`, and `public/Abhi.png` (fallback, used by `Portrait.tsx`); logos are `public/A.png` and `public/A-white.png`. The dark backdrop is `public/Dark theme background.webp`. `public/robots.txt` and `public/favicon.svg` are also served.
-- Contact form POSTs to a Formspree endpoint in `src/sections/Contact.tsx`; there is no server in this repo.
+- Contact form POSTs to Web3Forms (`https://api.web3forms.com/submit`) in `src/sections/Contact.tsx`; there is no server in this repo. The access key is a public client-side identifier, and delivery needs no activation.
 
 ## Design system
 

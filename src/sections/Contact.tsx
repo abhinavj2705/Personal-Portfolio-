@@ -8,10 +8,11 @@ import { profile } from '../data/profile';
 
 type Status = 'idle' | 'submitting' | 'success' | 'error';
 
-// FormSubmit delivers every submission straight to the profile inbox. No
-// account or API key is needed, but the address must be activated once by
-// clicking the confirmation link FormSubmit emails after the first submission.
-const FORM_ENDPOINT = `https://formsubmit.co/ajax/${profile.email}`;
+// Web3Forms delivers each submission straight to the account inbox. The access
+// key is a public, client-side identifier (not a secret), and it works
+// immediately without an activation link.
+const WEB3FORMS_ACCESS_KEY = 'bac3e3af-9a7d-44fd-818f-99e4f2eb72ee';
+const FORM_ENDPOINT = 'https://api.web3forms.com/submit';
 
 const contactCardClass =
   'group flex items-center gap-4 rounded-2xl border border-line bg-surface p-4 shadow-[var(--glass-shadow)] transition-all duration-300 hover:-translate-y-0.5 hover:border-accent hover:bg-accent-soft';
@@ -59,15 +60,13 @@ export function Contact() {
           Accept: 'application/json',
         },
         body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
           name: formData.name.trim(),
           email: formData.email.trim(),
-          subject: formData.subject.trim() || `New message from ${formData.name.trim()}`,
+          subject: formData.subject.trim() || `Portfolio message from ${formData.name.trim()}`,
           message: formData.message.trim(),
-          _replyto: formData.email.trim(),
-          _subject: `Portfolio message from ${formData.name.trim()}`,
-          _template: 'table',
-          _captcha: 'false',
-          _honey: '',
+          from_name: 'Portfolio Contact Form',
+          botcheck: false,
         }),
       });
 
@@ -75,7 +74,7 @@ export function Contact() {
         | { success?: string | boolean; message?: string }
         | null;
 
-      if (response.ok && result?.success !== 'false' && result?.success !== false) {
+      if (response.ok && (result?.success === true || result?.success === 'true')) {
         setStatus('success');
         setStatusMessage('Thank you. Your message has been sent.');
         setFormData({ name: '', email: '', subject: '', message: '' });

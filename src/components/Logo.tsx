@@ -14,14 +14,20 @@ export function Logo({ size = 44, className = '', showText = false }: LogoProps)
         <img
           src="/A-white.png"
           alt="Abhinav Jadhav logo"
+          width={96}
+          height={114}
           className="hidden h-full w-full object-contain drop-shadow-[0_0_14px_rgba(217,164,65,0.35)] dark:block"
           draggable={false}
+          decoding="async"
         />
         <img
           src="/A.png"
           alt="Abhinav Jadhav logo"
+          width={96}
+          height={114}
           className="block h-full w-full object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.18)] dark:hidden"
           draggable={false}
+          decoding="async"
         />
         <div
           className="absolute inset-0 -z-10 rounded-full bg-accent opacity-15 blur-md transition-opacity duration-300 group-hover:opacity-30"

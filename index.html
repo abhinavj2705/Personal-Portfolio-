@@ -4,13 +4,42 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#090909" />
+    <meta name="author" content="Abhinav Jadhav" />
+    <meta name="robots" content="index, follow" />
     <title>Abhinav Jadhav | Software Developer & Product Builder</title>
-    <meta name="description" content="Portfolio of Abhinav Jadhav — Full-Stack and IoT Developer at CHRIST University, Bengaluru." />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <meta
+      name="description"
+      content="Portfolio of Abhinav Jadhav — Full-Stack and IoT Developer at CHRIST University, Bengaluru."
+    />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Abhinav Jadhav" />
+    <meta property="og:title" content="Abhinav Jadhav | Software Developer & Product Builder" />
+    <meta
+      property="og:description"
+      content="Portfolio of Abhinav Jadhav — Full-Stack and IoT Developer at CHRIST University, Bengaluru."
+    />
+    <meta property="og:image" content="/Abhi.png" />
+    <meta property="og:image:alt" content="Portrait of Abhinav Jadhav" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Abhinav Jadhav | Software Developer & Product Builder" />
+    <meta
+      name="twitter:description"
+      content="Portfolio of Abhinav Jadhav — Full-Stack and IoT Developer at CHRIST University, Bengaluru."
+    />
+    <meta name="twitter:image" content="/Abhi.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preload" as="image" href="/Abhi.avif" type="image/avif" fetchpriority="high" />
+
     <script>
-      (function() {
+      (function () {
         var theme = 'dark';
         try {
           theme = localStorage.getItem('portfolio_theme') || 'dark';
@@ -18,11 +47,41 @@
           theme = 'dark';
         }
         document.documentElement.classList.toggle('dark', theme !== 'light');
+        var themeColor = document.querySelector('meta[name="theme-color"]');
+        if (themeColor) {
+          themeColor.setAttribute('content', theme === 'light' ? '#f5f4f0' : '#090909');
+        }
       })();
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Abhinav Jadhav",
+        "jobTitle": "Full-Stack and IoT Developer",
+        "email": "mailto:abhinavjadhav27005@gmail.com",
+        "alumniOf": "CHRIST University",
+        "sameAs": [
+          "https://github.com/abhinavj2705",
+          "https://www.linkedin.com/in/abhinav-jadhav-"
+        ]
+      }
     </script>
   </head>
   <body class="antialiased">
     <div id="root"></div>
+    <noscript>
+      <div style="max-width: 42rem; margin: 4rem auto; padding: 0 1.5rem; font-family: system-ui, sans-serif; line-height: 1.6">
+        <h1>Abhinav Jadhav</h1>
+        <p>Full-Stack and IoT Developer at CHRIST University, Bengaluru.</p>
+        <p>
+          This portfolio needs JavaScript for the full experience. Reach me at
+          <a href="mailto:abhinavjadhav27005@gmail.com">abhinavjadhav27005@gmail.com</a> or on
+          <a href="https://www.linkedin.com/in/abhinav-jadhav-">LinkedIn</a>.
+        </p>
+      </div>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

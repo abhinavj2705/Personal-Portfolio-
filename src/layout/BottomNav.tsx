@@ -74,7 +74,7 @@ export function BottomNav() {
         ref={listRef}
         aria-label="Section navigation"
         data-lenis-prevent
-        className="pointer-events-auto relative flex max-w-[calc(100vw-2rem)] items-center gap-1 overflow-x-auto rounded-full border p-1.5 shadow-[var(--nav-pill-shadow)] backdrop-blur-xl backdrop-saturate-150 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="pointer-events-auto relative flex max-w-[calc(100vw-2rem)] items-center gap-1 overflow-x-auto rounded-full border p-1.5 shadow-[var(--nav-pill-shadow)] backdrop-blur-md [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         style={{
           backgroundColor: 'var(--nav-pill-bg)',
           borderColor: 'var(--nav-pill-border)',

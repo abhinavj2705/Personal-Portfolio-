@@ -9,6 +9,8 @@ export const profile = {
   degree: 'B.Tech in Computer Science & Engineering (IoT)',
   graduation: 'Expected 2029',
   portrait: '/Abhi.png',
+  portraitWebp: '/Abhi.webp',
+  portraitAvif: '/Abhi.avif',
   summary:
     'I build resilient web platforms, embedded IoT pipelines, and product experiences that hold up in the real world.',
   availability: 'Open to software engineering roles',

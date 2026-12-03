@@ -1,7 +1,12 @@
-import { useState } from 'react';
-import { CertificationsModal } from '../components/ui/CertificationsModal';
+import { lazy, Suspense, useState } from 'react';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { achievementsData } from '../data/achievements';
+
+const CertificationsModal = lazy(() =>
+  import('../components/ui/CertificationsModal').then((module) => ({
+    default: module.CertificationsModal,
+  })),
+);
 
 export function Achievements() {
   const [certificationsOpen, setCertificationsOpen] = useState(false);
@@ -80,10 +85,11 @@ export function Achievements() {
         </div>
       </div>
 
-      <CertificationsModal
-        isOpen={certificationsOpen}
-        onClose={() => setCertificationsOpen(false)}
-      />
+      {certificationsOpen ? (
+        <Suspense fallback={null}>
+          <CertificationsModal isOpen onClose={() => setCertificationsOpen(false)} />
+        </Suspense>
+      ) : null}
     </section>
   );
 }

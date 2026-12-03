@@ -4,7 +4,9 @@ import { prefersReducedMotion, scrollToTarget } from '../utils/scroll';
 
 export const useLenisScroll = () => {
   useEffect(() => {
-    if (prefersReducedMotion()) {
+    // Native touch scrolling is smoother and cheaper on phones/tablets.
+    const coarsePointer = window.matchMedia('(pointer: coarse)').matches;
+    if (prefersReducedMotion() || coarsePointer) {
       return;
     }
 

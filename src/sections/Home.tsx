@@ -1,55 +1,40 @@
-import { motion } from 'framer-motion';
 import { ArrowDown } from 'lucide-react';
 import { ArrowLink } from '../components/ui/ArrowLink';
 import { Portrait } from '../components/ui/Portrait';
 import { profile } from '../data/profile';
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 18 },
-  visible: { opacity: 1, y: 0 },
-};
 
 export function Home() {
   return (
     <section id="home" className="relative">
       <div className="container-editorial flex min-h-[88svh] flex-col justify-center pb-12 pt-24 sm:pt-28 lg:pt-28">
         <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-8">
-          <motion.div
-            className="lg:col-span-7"
-            initial="hidden"
-            animate="visible"
-            variants={{ visible: { transition: { staggerChildren: 0.08 } } }}
-          >
-            <motion.h1
-              variants={fadeUp}
-              transition={{ duration: 0.7, ease: 'easeOut' }}
-              className="mt-6 font-display text-[clamp(3rem,9vw,7rem)] font-semibold leading-[0.92] tracking-[-0.04em] text-ink"
+          <div className="lg:col-span-7">
+            <h1
+              className="hero-reveal mt-6 font-display text-[clamp(3rem,9vw,7rem)] font-semibold leading-[0.92] tracking-[-0.04em] text-ink"
+              style={{ animationDelay: '0.05s' }}
             >
               {profile.firstName}
               <br />
               <span className="text-muted">{profile.lastName}</span>
-            </motion.h1>
+            </h1>
 
-            <motion.p
-              variants={fadeUp}
-              transition={{ duration: 0.7, ease: 'easeOut' }}
-              className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] uppercase tracking-[0.22em] text-accent"
+            <p
+              className="hero-reveal mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] uppercase tracking-[0.22em] text-accent"
+              style={{ animationDelay: '0.13s' }}
             >
               <span>{profile.role}</span>
-            </motion.p>
+            </p>
 
-            <motion.p
-              variants={fadeUp}
-              transition={{ duration: 0.7, ease: 'easeOut' }}
-              className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg"
+            <p
+              className="hero-reveal mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg"
+              style={{ animationDelay: '0.21s' }}
             >
               {profile.summary}
-            </motion.p>
+            </p>
 
-            <motion.div
-              variants={fadeUp}
-              transition={{ duration: 0.7, ease: 'easeOut' }}
-              className="mt-7 flex flex-wrap items-center gap-3"
+            <div
+              className="hero-reveal mt-7 flex flex-wrap items-center gap-3"
+              style={{ animationDelay: '0.29s' }}
             >
               <ArrowLink href="#projects" variant="solid">
                 View selected work
@@ -63,12 +48,11 @@ export function Home() {
               >
                 Download resume
               </ArrowLink>
-            </motion.div>
+            </div>
 
-            <motion.dl
-              variants={fadeUp}
-              transition={{ duration: 0.7, ease: 'easeOut' }}
-              className="mt-9 grid max-w-xl grid-cols-2 gap-6 border-t border-line pt-5 sm:grid-cols-3"
+            <dl
+              className="hero-reveal mt-9 grid max-w-xl grid-cols-2 gap-6 border-t border-line pt-5 sm:grid-cols-3"
+              style={{ animationDelay: '0.37s' }}
             >
               <div>
                 <dt className="eyebrow text-faint">University</dt>
@@ -82,17 +66,15 @@ export function Home() {
                 <dt className="eyebrow text-faint">Graduation</dt>
                 <dd className="mt-2 text-sm text-ink">{profile.graduation}</dd>
               </div>
-            </motion.dl>
-          </motion.div>
+            </dl>
+          </div>
 
-          <motion.div
-            className="lg:col-span-5"
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.15, ease: 'easeOut' }}
+          <div
+            className="hero-reveal hero-reveal--portrait lg:col-span-5"
+            style={{ animationDelay: '0.15s' }}
           >
             <Portrait />
-          </motion.div>
+          </div>
         </div>
 
         <div className="mt-10 hidden items-center gap-3 text-[10px] uppercase tracking-[0.22em] text-faint sm:flex">

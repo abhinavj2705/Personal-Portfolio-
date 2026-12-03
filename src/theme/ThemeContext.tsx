@@ -24,6 +24,11 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     const root = document.documentElement;
     root.classList.toggle('dark', theme === 'dark');
 
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    if (themeColor) {
+      themeColor.setAttribute('content', theme === 'dark' ? '#090909' : '#f5f4f0');
+    }
+
     try {
       window.localStorage.setItem(STORAGE_KEY, theme);
     } catch {

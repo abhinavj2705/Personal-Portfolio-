@@ -112,6 +112,7 @@ html:not(.dark) {
 html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
   text-rendering: optimizeLegibility;
 }
 
@@ -169,8 +170,8 @@ section[id] {
 
   .glass-panel {
     background-color: var(--color-nav);
-    -webkit-backdrop-filter: blur(22px) saturate(170%);
-    backdrop-filter: blur(22px) saturate(170%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    backdrop-filter: blur(16px) saturate(160%);
     box-shadow:
       inset 0 1px 0 0 var(--glass-highlight),
       var(--glass-shadow);
@@ -198,12 +199,11 @@ section[id] {
 }
 
 .dark-backdrop::before {
-  background-image: url('/Dark%20theme%20background.png');
+  background-image: url('/Dark%20theme%20background.webp');
   background-position: center top;
   background-size: cover;
   background-repeat: no-repeat;
   opacity: 0.36;
-  filter: contrast(1.14) saturate(1.1) brightness(0.78);
 }
 
 .dark-backdrop::after {
@@ -406,7 +406,6 @@ html:not(.dark) .accent-number {
   background:
     radial-gradient(ellipse at 28% 50%, var(--signature-purple-soft), transparent 62%),
     radial-gradient(ellipse at 72% 50%, var(--signature-amber-soft), transparent 62%);
-  filter: blur(16px);
   opacity: 0.75;
   pointer-events: none;
   transition: opacity 0.6s ease;
@@ -430,7 +429,6 @@ html:not(.dark) .accent-number {
     var(--signature-amber-soft) 45%,
     transparent 72%
   );
-  filter: blur(18px);
   opacity: 0;
   transform: translate(-130%, -50%) scale(0.8);
   pointer-events: none;
@@ -488,16 +486,16 @@ html:not(.dark) .accent-number {
     0 12px 26px -12px rgba(0, 0, 0, 0.8);
   transform: translate(-50%, -50%);
   transition:
-    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.6s ease;
 }
 
 .signature-switch.is-light .signature-switch__orb {
-  transform: translate(calc(-50% - 10px), -50%);
+  transform: translate(calc(-50% - 54px), -50%);
 }
 
 .signature-switch.is-dark .signature-switch__orb {
-  transform: translate(calc(-50% + 10px), -50%);
+  transform: translate(calc(-50% + 54px), -50%);
 }
 
 .signature-switch__ring {
@@ -564,7 +562,6 @@ html:not(.dark) .accent-number {
   height: 34px;
   border-radius: 999px;
   background: radial-gradient(circle, var(--signature-amber-soft), transparent 68%);
-  filter: blur(7px);
   opacity: 0.6;
   transform: translate(-50%, -50%);
   transition:
@@ -658,12 +655,10 @@ html:not(.dark) .accent-number {
 
 .signature-switch.signature-switch--compact .signature-switch__aura {
   inset: -7px;
-  filter: blur(10px);
 }
 
 .signature-switch.signature-switch--compact .signature-switch__glow {
   width: 46%;
-  filter: blur(11px);
 }
 
 .signature-switch.signature-switch--compact .signature-switch__orb {
@@ -676,11 +671,11 @@ html:not(.dark) .accent-number {
 }
 
 .signature-switch.signature-switch--compact.is-light .signature-switch__orb {
-  transform: translate(calc(-50% - 6px), -50%);
+  transform: translate(calc(-50% - 20px), -50%);
 }
 
 .signature-switch.signature-switch--compact.is-dark .signature-switch__orb {
-  transform: translate(calc(-50% + 6px), -50%);
+  transform: translate(calc(-50% + 20px), -50%);
 }
 
 .signature-switch.signature-switch--compact .signature-switch__ring {
@@ -703,20 +698,19 @@ html:not(.dark) .accent-number {
 .signature-switch.signature-switch--compact .signature-switch__core {
   width: 16px;
   height: 16px;
-  filter: blur(4px);
 }
 
 .signature-switch.signature-switch--compact .signature-switch__label {
-  font-size: 8px;
-  letter-spacing: 0.14em;
+  font-size: 7px;
+  letter-spacing: 0.08em;
 }
 
 .signature-switch.signature-switch--compact .signature-switch__label--light {
-  left: 11px;
+  left: 8px;
 }
 
 .signature-switch.signature-switch--compact .signature-switch__label--dark {
-  right: 11px;
+  right: 8px;
 }
 
 .grid-overlay {
@@ -737,6 +731,40 @@ html:not(.dark) .accent-number {
   background: linear-gradient(to top, var(--color-bg) 0%, transparent 55%);
 }
 
+.hero-reveal {
+  opacity: 0;
+  animation: hero-fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-reveal--portrait {
+  animation-name: hero-fade-up-lg;
+  animation-duration: 0.8s;
+}
+
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-fade-up-lg {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 html.lenis,
 html.lenis body {
   height: auto;
@@ -754,6 +782,13 @@ html.lenis body {
   overflow: hidden;
 }
 
+@media (max-width: 768px) {
+  .glass-panel {
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -762,8 +797,10 @@ html.lenis body {
   *,
   *::before,
   *::after {
+    animation-delay: 0ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+    transition-delay: 0ms !important;
     transition-duration: 0.01ms !important;
   }
 }

@@ -1,6 +1,6 @@
 # Abhinav Jadhav — Portfolio
 
-A minimal, premium dark-editorial portfolio for Abhinav Jadhav, a full-stack and IoT developer. Built as a single-page React app with a full light theme, keyboard command palette, and responsive section navigation.
+A minimal, premium light-editorial portfolio for Abhinav Jadhav, a full-stack and IoT developer. Built as a single-page React app with a full dark theme, keyboard command palette, and responsive section navigation.
 
 ## Stack
 

@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#090909" />
+    <meta name="theme-color" content="#f5f4f0" />
     <meta name="author" content="Abhinav Jadhav" />
     <meta name="robots" content="index, follow" />
     <title>Abhinav Jadhav | Software Developer & Product Builder</title>
@@ -40,13 +40,13 @@
 
     <script>
       (function () {
-        var theme = 'dark';
+        var theme = 'light';
         try {
-          theme = localStorage.getItem('portfolio_theme') || 'dark';
+          theme = localStorage.getItem('portfolio_theme_v2') || 'light';
         } catch (e) {
-          theme = 'dark';
+          theme = 'light';
         }
-        document.documentElement.classList.toggle('dark', theme !== 'light');
+        document.documentElement.classList.toggle('dark', theme === 'dark');
         var themeColor = document.querySelector('meta[name="theme-color"]');
         if (themeColor) {
           themeColor.setAttribute('content', theme === 'light' ? '#f5f4f0' : '#090909');

@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { ThemeContext } from './themeStore';
 import type { Theme } from './themeStore';
 
-const STORAGE_KEY = 'portfolio_theme';
+const STORAGE_KEY = 'portfolio_theme_v2';
 
 const readSavedTheme = (): Theme => {
   try {
@@ -14,7 +14,7 @@ const readSavedTheme = (): Theme => {
   } catch {
     // Storage can be unavailable in private or restricted browsing contexts.
   }
-  return 'dark';
+  return 'light';
 };
 
 export function ThemeProvider({ children }: { children: ReactNode }) {

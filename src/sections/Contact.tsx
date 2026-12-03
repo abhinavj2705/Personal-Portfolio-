@@ -8,6 +8,11 @@ import { profile } from '../data/profile';
 
 type Status = 'idle' | 'submitting' | 'success' | 'error';
 
+// FormSubmit delivers every submission straight to the profile inbox. No
+// account or API key is needed, but the address must be activated once by
+// clicking the confirmation link FormSubmit emails after the first submission.
+const FORM_ENDPOINT = `https://formsubmit.co/ajax/${profile.email}`;
+
 const contactCardClass =
   'group flex items-center gap-4 rounded-2xl border border-line bg-surface p-4 shadow-[var(--glass-shadow)] transition-all duration-300 hover:-translate-y-0.5 hover:border-accent hover:bg-accent-soft';
 
@@ -47,28 +52,48 @@ export function Contact() {
     setStatusMessage('');
 
     try {
-      const response = await fetch('https://formspree.io/f/xbjnqylw', {
+      const response = await fetch(FORM_ENDPOINT, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          subject: formData.subject.trim() || `New message from ${formData.name.trim()}`,
+          message: formData.message.trim(),
+          _replyto: formData.email.trim(),
+          _subject: `Portfolio message from ${formData.name.trim()}`,
+          _template: 'table',
+          _captcha: 'false',
+          _honey: '',
+        }),
       });
 
-      if (response.ok) {
+      const result = (await response.json().catch(() => null)) as
+        | { success?: string | boolean; message?: string }
+        | null;
+
+      if (response.ok && result?.success !== 'false' && result?.success !== false) {
         setStatus('success');
         setStatusMessage('Thank you. Your message has been sent.');
         setFormData({ name: '', email: '', subject: '', message: '' });
       } else {
         setStatus('error');
-        setStatusMessage('Could not send just now. Please connect directly on LinkedIn or GitHub.');
+        setStatusMessage(`Could not send just now. Please email me directly at ${profile.email}.`);
       }
     } catch {
       setStatus('error');
-      setStatusMessage('Network error. Please reach out via LinkedIn or GitHub directly.');
+      setStatusMessage(`Network error. Please email me directly at ${profile.email}.`);
     }
   };
+
+  const directMailto = `mailto:${profile.email}?subject=${encodeURIComponent(
+    formData.subject.trim() || 'Portfolio inquiry',
+  )}&body=${encodeURIComponent(
+    `Name: ${formData.name.trim()}\nEmail: ${formData.email.trim()}\n\n${formData.message.trim()}`,
+  )}`;
 
   return (
     <section id="contact" className="section-block">
@@ -228,7 +253,7 @@ export function Contact() {
               <div
                 role={status === 'error' ? 'alert' : 'status'}
                 aria-live={status === 'error' ? 'assertive' : 'polite'}
-                className={`flex items-center gap-2.5 rounded-xl border p-3.5 text-xs ${
+                className={`flex flex-wrap items-center gap-2.5 rounded-xl border p-3.5 text-xs ${
                   status === 'success'
                     ? 'border-accent bg-accent-soft text-accent'
                     : 'border-red-500/40 bg-red-500/10 text-red-600 dark:text-red-400'
@@ -240,6 +265,14 @@ export function Contact() {
                   <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
                 )}
                 <span>{statusMessage}</span>
+                {status === 'error' ? (
+                  <a
+                    href={directMailto}
+                    className="ml-auto shrink-0 whitespace-nowrap font-semibold underline underline-offset-2 hover:no-underline"
+                  >
+                    Email directly
+                  </a>
+                ) : null}
               </div>
             ) : null}
 

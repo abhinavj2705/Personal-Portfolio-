@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
+import { WelcomeIntro } from './components/WelcomeIntro';
 import { useLenisScroll } from './hooks/useLenisScroll';
 import { BottomNav } from './layout/BottomNav';
 import { Footer } from './layout/Footer';
@@ -53,6 +54,8 @@ export function App() {
 
   return (
     <ThemeProvider>
+      <WelcomeIntro />
+
       <Layout>
         <a
           href="#main-content"

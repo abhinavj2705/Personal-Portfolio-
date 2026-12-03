@@ -14,7 +14,7 @@ No tests, formatter, CI workflows, or deploy config exist in this repo. `dist/` 
 
 ## Architecture
 
-- Entry chain: `index.html` → `src/main.tsx` → `src/App.tsx`. `App.tsx` wraps everything in `ThemeProvider` + `Layout`, renders `Header`, the sections, `Footer`, and `CommandPalette`.
+- Entry chain: `index.html` → `src/main.tsx` → `src/App.tsx`. `App.tsx` wraps everything in `ThemeProvider` + `Layout`, renders `WelcomeIntro`, `Header`, the sections, `Footer`, and `CommandPalette`.
 - Sections live in `src/sections/` and are composed in this order with these ids: `home`, `about`, `why-me`, `projects`, `experience`, `skills`, `achievements`, `communities`, `contact`. Header, footer, command palette, and anchor links depend on these ids — change them in `src/data/nav.ts` only.
 - `src/data/` is the source of truth: `profile.ts` (identity, links, portrait paths), `nav.ts`, `projects.ts`, `experience.ts`, `communities.ts`, `skills.ts`, `achievements.ts`, `whyMe.ts`, aggregated by `index.ts`.
 - Shared UI primitives live in `src/components/ui/` (`SectionHeader`, `ArrowLink`, `Surface`, `Tag`, `Portrait`, `ProjectCard`). Layout lives in `src/layout/` (`Layout`, `GridBackground`, `Header`, `Footer`). Shell components `Logo` and `SocialIcons` remain in `src/components/`.
@@ -35,6 +35,7 @@ No tests, formatter, CI workflows, or deploy config exist in this repo. `dist/` 
 - Dark mode is class-based (`darkMode: 'class'`). Toggling adds/removes `dark` on `<html>` and persists `portfolio_theme` in `localStorage`; the inline script in `index.html` applies it before render to avoid a flash. Keep all three in sync.
 - Lenis smooth scroll is global (`window.__lenis`) and driven by `requestAnimationFrame` (GSAP and framer-motion are no longer dependencies). It is disabled for `prefers-reduced-motion` and coarse-pointer/touch devices, where native scrolling is used. In-page navigation uses `window.__lenis.scrollTo(target, { offset: -72 })` with a `scrollIntoView` fallback. Add `data-lenis-prevent` to nested scroll containers.
 - The hero entrance is CSS-only via the `.hero-reveal` classes and `hero-fade-up` keyframes in `src/index.css`. Keep it that way; do not reintroduce an animation library.
+- `WelcomeIntro` (`src/components/WelcomeIntro.tsx`) is a skippable typing splash shown once per browser session (`portfolio_intro_seen` in `sessionStorage`). It locks scroll and Lenis for ~2s, skips on click/Esc/Enter/Space, and does not render for `prefers-reduced-motion` or when the URL has a hash.
 - `tsc -b` enables `noUnusedLocals`, `noUnusedParameters`, `verbatimModuleSyntax`, and `erasableSyntaxOnly`. Unused imports/vars fail the build; type-only imports must use `import type`. Imports are relative (no path aliases).
 - Shell is Windows PowerShell 5.1: never chain with `&&` or `||`; run commands separately or use `if ($?)`.
 - Keep design changes consistent across both themes; verify contrast in light mode before committing.

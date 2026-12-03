@@ -38,6 +38,7 @@ There are no client-side routes, so no SPA rewrite rules are required. The conta
 ## Performance notes
 
 - Portrait and background art are served as AVIF/WebP, with a PNG portrait fallback.
+- A short, skippable "Welcome" typing intro plays once per browser session and is skipped for reduced-motion users.
 - Lenis is skipped on touch devices and when the user prefers reduced motion.
 - The command palette and certifications modal are loaded on demand.
 - The hero entrance is CSS-only; there is no animation library in the bundle.

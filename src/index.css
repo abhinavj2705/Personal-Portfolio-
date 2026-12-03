@@ -731,6 +731,227 @@ html:not(.dark) .accent-number {
   background: linear-gradient(to top, var(--color-bg) 0%, transparent 55%);
 }
 
+.welcome-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: var(--color-bg);
+  opacity: 1;
+  outline: none;
+  touch-action: none;
+  overscroll-behavior: contain;
+  transition: opacity 0.52s ease;
+}
+
+.welcome-intro.is-leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.welcome-intro::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 60% 45% at 50% 45%,
+    var(--color-accent-soft),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.welcome-intro__grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.welcome-intro__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px;
+  text-align: center;
+}
+
+.welcome-intro__eyebrow {
+  opacity: 0;
+  animation: welcome-fade 0.6s ease 0.05s forwards;
+}
+
+.welcome-intro__title {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  min-height: 1.1em;
+  margin: 18px 0 0;
+  font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(3.2rem, 12vw, 7rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--color-text);
+}
+
+.welcome-intro__title-ghost {
+  visibility: hidden;
+}
+
+.welcome-intro__title-live {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-start;
+  white-space: pre;
+}
+
+.welcome-intro__caret {
+  display: inline-block;
+  width: 0.07em;
+  height: 0.82em;
+  margin-left: 0.06em;
+  background-color: var(--color-accent);
+}
+
+.welcome-intro__caret.is-idle {
+  animation: welcome-caret 0.9s steps(1) infinite;
+}
+
+.welcome-intro__subtitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 9px;
+  max-width: 30rem;
+  margin: 22px 0 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10px;
+  line-height: 1.7;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-text-faint);
+  opacity: 0;
+  transform: translateY(7px);
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.welcome-intro__subtitle.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.welcome-intro__dot {
+  color: var(--color-accent);
+}
+
+.welcome-intro__progress {
+  width: min(220px, 60vw);
+  height: 1px;
+  margin-top: 28px;
+  overflow: hidden;
+  background-color: var(--color-border);
+}
+
+.welcome-intro__progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: welcome-progress 1.75s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.welcome-intro__hint {
+  margin: 18px 0 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-text-faint);
+  opacity: 0;
+  animation: welcome-fade 0.6s ease 0.35s forwards;
+}
+
+.welcome-intro__skip {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 2;
+  padding: 7px 12px;
+  border: 1px solid var(--color-border);
+  background: transparent;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-text-faint);
+  cursor: pointer;
+  opacity: 0;
+  animation: welcome-fade 0.5s ease 0.25s forwards;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.welcome-intro__skip:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+@keyframes welcome-caret {
+  0%,
+  49% {
+    opacity: 1;
+  }
+
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes welcome-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes welcome-fade {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .welcome-intro__title {
+    font-size: clamp(2.8rem, 14vw, 4.5rem);
+  }
+
+  .welcome-intro__subtitle {
+    max-width: 20rem;
+    margin-top: 18px;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+  }
+
+  .welcome-intro__skip {
+    top: 14px;
+    right: 14px;
+  }
+}
+
 .hero-reveal {
   opacity: 0;
   animation: hero-fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;

@@ -25,7 +25,7 @@ No tests, formatter, CI workflows, or deploy config exist in this repo. `dist/` 
 ## Design system
 
 - Semantic Tailwind tokens are defined in `tailwind.config.cjs` and backed by CSS variables in `src/index.css`: `background`, `surface`, `surface-muted`, `raised`, `ink`, `muted`, `faint`, `line`, `line-strong`, `accent`, `accent-hover`, `accent-contrast`, `accent-soft`, `nav`, `backdrop`. Use semantic tokens, not raw palette classes, for themed UI.
-- Typography: `font-display` = Space Grotesk (headings), `font-sans` = Inter (body), `font-mono` = monospace (eyebrows/labels). Google Fonts are loaded in `index.html`.
+- Typography: `font-display` = Space Grotesk (headings), `font-sans` = Inter (body), `font-mono` = monospace (eyebrows/labels). Both families are self-hosted as latin variable WOFF2 files in `public/fonts/`, declared with `@font-face` in `src/index.css`, and preloaded from `index.html`. Do not reintroduce the Google Fonts stylesheet — it was a render-blocking third-party request.
 - Utility classes in `src/index.css`: `container-editorial`, `section-block`, `eyebrow`, `grid-overlay`, `portrait-shade`. The fixed square grid background is rendered by `src/layout/GridBackground.tsx`.
 
 ## Gotchas

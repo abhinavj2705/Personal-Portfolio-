@@ -29,6 +29,18 @@ export const useLenisScroll = () => {
     };
     frame = requestAnimationFrame(raf);
 
+    // Stop the animation loop while the tab is hidden so it does not burn
+    // frames/CPU in the background.
+    const handleVisibility = () => {
+      if (document.hidden) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      } else if (frame === 0) {
+        frame = requestAnimationFrame(raf);
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
+
     const handleAnchorClick = (event: MouseEvent) => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
         return;
@@ -57,6 +69,7 @@ export const useLenisScroll = () => {
 
     return () => {
       document.removeEventListener('click', handleAnchorClick);
+      document.removeEventListener('visibilitychange', handleVisibility);
       cancelAnimationFrame(frame);
       lenis.destroy();
       delete window.__lenis;

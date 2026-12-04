@@ -37,6 +37,7 @@ There are no client-side routes, so no SPA rewrite rules are required. The conta
 
 ## Performance notes
 
+- Inter and Space Grotesk are self-hosted as latin variable WOFF2 files (`public/fonts/`) and preloaded, so no third-party font CSS blocks the first render.
 - Portrait and background art are served as AVIF/WebP, with a PNG portrait fallback.
 - A short, skippable "Welcome" typing intro plays once per browser session and is skipped for reduced-motion users.
 - Lenis is skipped on touch devices and when the user prefers reduced motion.

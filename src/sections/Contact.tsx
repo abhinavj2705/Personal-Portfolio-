@@ -43,6 +43,8 @@ export function Contact() {
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
 
+    if (status === 'submitting') return;
+
     if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
       setStatus('error');
       setStatusMessage('Please fill in all required fields.');
@@ -51,6 +53,9 @@ export function Contact() {
 
     setStatus('submitting');
     setStatusMessage('');
+
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 12000);
 
     try {
       const response = await fetch(FORM_ENDPOINT, {
@@ -68,6 +73,7 @@ export function Contact() {
           from_name: 'Abhinav Jadhav Portfolio',
           replyto: formData.email.trim(),
         }),
+        signal: controller.signal,
       });
 
       const result = (await response.json().catch(() => null)) as
@@ -82,9 +88,15 @@ export function Contact() {
         setStatus('error');
         setStatusMessage(`Could not send just now. Please email me directly at ${profile.email}.`);
       }
-    } catch {
+    } catch (error) {
       setStatus('error');
-      setStatusMessage(`Network error. Please email me directly at ${profile.email}.`);
+      setStatusMessage(
+        error instanceof DOMException && error.name === 'AbortError'
+          ? `The request timed out. Please email me directly at ${profile.email}.`
+          : `Network error. Please email me directly at ${profile.email}.`,
+      );
+    } finally {
+      window.clearTimeout(timeout);
     }
   };
 
